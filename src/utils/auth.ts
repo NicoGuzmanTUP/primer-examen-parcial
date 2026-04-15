@@ -6,9 +6,12 @@ import { navigate } from "./navigate";
 export const checkAuhtUser = (
   redireccion1: string,
   redireccion2: string,
-  rol: Rol
+  rol: Rol,
+  optional: boolean = false,
 ) => {
   console.log("comienzo de checkeo");
+
+  if (optional) return;
 
   const user = getUSer();
 
@@ -31,3 +34,32 @@ export const logout = () => {
   removeUser();
   navigate("/src/pages/auth/login/login.html");
 };
+
+export const requireAuth = (redirectTo: string = "/src/pages/auth/login/login.html") => {
+  const user = getUSer();
+  if (!user) {
+    alert("Debes iniciar sesión para acceder a esta página");
+    navigate(redirectTo);
+    return false;
+  }
+  return true;
+};
+
+export const checkAuthAndRedirect = (
+  requireAuth: boolean,
+  redirectPath: string,
+  alertMessage?: string
+) => {
+  const user = getUSer();
+  const isAuthenticated = !!user;
+
+  if (requireAuth && !isAuthenticated) {
+    if (alertMessage) alert(alertMessage);
+    navigate(redirectPath);
+  }
+
+  if (!requireAuth && isAuthenticated) {
+    navigate(redirectPath);
+  }
+};
+

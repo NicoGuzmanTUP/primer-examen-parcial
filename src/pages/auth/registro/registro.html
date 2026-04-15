@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="registro.css">
+    <title>Registro</title>
+</head>
+
+<body>
+    <main class="contenedor">
+        <header>
+            <h1 class="titulo mayuscula">food store</h1>
+            <h2 class="subtitulo">Nuevo usuario</h2>
+        </header>
+        <form class="formulario" id="form">
+            <div class="campo">
+                <label class="lbl" for="name">
+                    Nombre
+                </label>
+                <input class="inp" type="text" id="name" name="name" placeholder="Juan" required>
+            </div>
+
+            <div class="campo">
+                <label class="lbl" for="lastname">
+                    Apellido
+                </label>
+                <input class="inp" type="text" id="lastname" name="lastname" placeholder="Horacio" required>
+            </div>
+
+            <div class="campo">
+                <label class="lbl" for="email">
+                    Email
+                </label>
+                <input class="inp" type="email" id="email" name="email" placeholder="juanhoracio@gmail.com" required>
+            </div>
+
+            <div class="campo">
+                <label class="lbl" for="password">
+                    Contraseña
+                </label>
+                <input class="inp" type="password" id="password" name="password" placeholder="Mínimo 8 carácteres" required>
+                <p id="msg-fuerza" style="font-size: 0.8rem; margin-top: 5px;"></p>
+            </div>
+
+            <div class="campo">
+                <label class="lbl" for="confirmPassword">
+                    Repetir Contraseña
+                </label>
+                <input class="inp" type="password" id="confirmPassword" name="confirmPassword" placeholder="Mínimo 8 carácteres" required>
+                <p id="msg-coincidencia" style="font-size: 0.8rem; margin-top: 5px;"></p>
+            </div>
+
+            <button class="btn mayuscula" type="submit">registrarse</button>
+            <span class="registro">
+                ¿Ya tenés cuenta?
+                <a href="../login/login.html" class="register-link">Iniciar sesión</a>
+            </span>
+        </form>
+    </main>
+    <script type="module" src="../registro/registro.ts"></script>
+</body>
+
+</html>

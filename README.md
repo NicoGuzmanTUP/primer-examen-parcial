@@ -2,9 +2,37 @@
 
 ## ✍️ Descripción
 
-Este es un proyecto de demostración creado con fines educativos para ilustrar un mecanismo básico de protección de rutas en el lado del cliente (frontend) utilizando **Vite** y **TypeScript**.
+## Uso
 
-El objetivo es mostrar cómo se puede restringir el acceso a ciertas páginas según el rol de un usuario (por ejemplo, `ADMIN` o `CLIENT`).
+La aplicación cuenta con las siguientes páginas:
+
+- `index.html`: Esta es la página de entrada principal de la aplicación. Redirige al usuario a la página de inicio de sesión.
+
+- `src/pages/auth/login/login.html`: Esta es la página de inicio de sesión.
+
+- `src/pages/auth/registro/registro.html`: Esta es la página de registro.
+
+- `src/pages/store/home/home.html`: Esta es la página principal de la tienda.
+
+- `src/pages/store/cart/cart.html`: Esta es la página del carrito de compras.
+
+La aplicación utiliza las siguientes tecnologías:
+
+- Vite: Una herramienta de compilación rápida y moderna para aplicaciones web.
+
+- TypeScript: Un superconjunto de JavaScript que añade tipado estático.
+
+- HTML, CSS y JavaScript: Las tecnologías fundamentales del desarrollo web.
+
+La aplicación también incluye las siguientes funcionalidades:
+
+- Autenticación y autorización de usuarios.
+
+- Listado y filtrado de productos.
+
+- Funcionalidad de carrito de compras. Diseño adaptable.
+
+Para usar la aplicación, simplemente navegue a la página correspondiente e interactúe con la interfaz de usuario.
 
 ---
 
@@ -51,33 +79,50 @@ La aplicación estará disponible en la URL que aparezca en la terminal (general
 
 ---
 
-## ⚙️ ¿Cómo Funciona la Protección de Rutas?
-
-El mecanismo es simple y se gestiona desde el código TypeScript en la carpeta `src/utils`:
-
-1.  **Inicio de Sesión**: Cuando un usuario se "loguea", su información (incluido su rol) se guarda como un string JSON en `localStorage`.
-2.  **Carga de Página Protegida**: Cada vez que se intenta cargar una página protegida (ej. la página de Administrador), se ejecuta un script de verificación (`checkAuhtUser` en `src/utils/auth.ts`).
-3.  **Verificación**: El script comprueba:
-    - Si existe un usuario en `localStorage`. Si no, redirige al login.
-    - Si el rol del usuario guardado coincide con el rol requerido para acceder a esa página. Si no coincide, lo redirige a una página de acceso denegado o a su "home" correspondiente.
-4.  **Cierre de Sesión (Logout)**: Al cerrar sesión, la información del usuario se elimina de `localStorage`.
-
----
-
 ## 📁 Estructura del Proyecto
 
 ```
-/
-├── src/
-│   ├── pages/                # Contiene las páginas de la aplicación
-│   │   ├── admin/            # Páginas solo para administradores
-│   │   ├── auth/             # Páginas de autenticación (login, registro)
-│   │   └── client/           # Páginas solo para clientes
-│   ├── types/                # Define las interfaces y tipos (IUser, Rol)
-│   └── utils/                # Lógica reutilizable
-│       ├── auth.ts           # Función principal de verificación de rol y sesión
-│       ├── localStorage.ts   # Funciones para leer/escribir en localStorage
-│       └── navigate.ts       # Función para redirigir al usuario
-├── package.json              # Dependencias y scripts
-└── README.md                 # Este archivo
+└── 📁src
+    └── 📁assets
+        ├── cart-shopping-svgrepo-com.svg
+        ├── hamburguesa-triple.webp
+        ├── pizza-muzarella.webp
+    └── 📁components
+        ├── navbar.ts
+    └── 📁data
+        ├── data.ts
+    └── 📁pages
+        └── 📁admin
+        └── 📁auth
+            └── 📁login
+                ├── login.css
+                ├── login.html
+                ├── login.ts
+            └── 📁registro
+                ├── registro.css
+                ├── registro.html
+                ├── registro.ts
+        └── 📁client
+        └── 📁store
+            └── 📁cart
+                ├── cart.css
+                ├── cart.html
+                ├── cart.ts
+            └── 📁home
+                ├── home.css
+                ├── home.html
+                ├── home.ts
+    └── 📁types
+        ├── ICartItem.ts
+        ├── ICategory.ts
+        ├── IProduct.ts
+        ├── IUser.ts
+        ├── Rol.ts
+    └── 📁utils
+        ├── auth.ts
+        ├── localStorage.ts
+        ├── navigate.ts
+    ├── main.ts
+    ├── style.css
+    └── vite-env.d.ts
 ```

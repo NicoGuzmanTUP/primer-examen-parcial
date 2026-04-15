@@ -1,0 +1,136 @@
+:root {
+--color-primario: #ff6347;
+--color-fondo: #f0f0f0;
+--color-texto: #333;
+--color-blanco: #fff;
+--color-borde: #ddd;
+--color-focus: #ff4500;
+}
+* {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: var(--color-texto);
+}
+
+main {
+    padding: 2rem;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 12px;
+    background-color: var(--color-blanco);
+    box-shadow: 0 10px 25px rgb(0, 0, 0, 0.8);
+}
+
+body {
+    background-color: var(--color-fondo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+main {
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-blanco);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.mayuscula{
+    text-transform: uppercase;
+}
+
+.titulo {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-primario);    
+}
+
+.subtitulo {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.lbl {
+    font-weight: 700;
+    margin-top: 2rem;
+}
+
+.inp {
+    border: 1px solid var(--color-texto);    
+    border-radius: 6px;
+    padding: 10px;
+    width: 100%;
+    transition: border 0.2s, box-shadow 0.2;
+}
+
+.inp:focus {
+    outline: none;
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 2px rgba(255,99,71,0.2);
+}
+
+.btn {
+    color: var(--color-blanco);
+    background-color: var(--color-primario);
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s;
+}
+.btn:hover {
+    background-color: var(--color-focus);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.registro {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+a {
+    text-decoration: none;        
+    font-size: 0.9rem;
+}
+
+.register-link {
+    color: var(--color-primario);
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    main {
+        padding: 3rem;
+        max-width: 420px;
+    }
+
+    .titulo {
+        font-size: 2rem;
+    }
+
+    .subtitulo {
+        font-size: 1.1rem;
+    }
+}

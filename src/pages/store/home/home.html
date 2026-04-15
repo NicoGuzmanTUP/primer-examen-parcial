@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../style.css">
+    <link rel="stylesheet" href="home.css">
+    <title>Inicio</title>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+    <div class="catalogo">
+        <aside class="categorias">
+            <h2 class="categorias__titulo">Categorías</h2>
+            <ul class="categorias__lista" id="lista-categorias"></ul>
+        </aside>
+
+        <main class="catalogo__principal">
+            <form id="buscador_form" class="buscador">
+                <input type="text" id="buscador_input" class="buscador__input" placeholder="Buscar productos...">
+                <button type="submit" class="buscador__boton">Buscar</button>
+                <button type="button" id="limpiarFiltros" class="buscador__boton">Limpiar Filtros</button>
+            </form>
+
+            <h2 class="catalogo__titulo">Productos Destacados</h2>
+            <section class="productos" id="contenedor-productos"></section>
+        </main>
+    </div>
+    <footer class="footer">
+        <p class="footer__texto">&copy; 2026 Food Store. Todos los derechos reservados.</p>
+        <p class="footer__texto">Contacto: <a href="mailto:foodstore@foodstore.com" class="footer__enlace">foodstore@foodstore.com</a></p>        
+    </footer>
+    
+    <button id="logoutButton">Logout</button>
+    <script type="module" src="./home.ts"></script>
+</body>
+
+</html>
